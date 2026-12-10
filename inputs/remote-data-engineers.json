@@ -1,0 +1,7 @@
+{
+  "keywords": ["data engineer", "analytics engineer"],
+  "excludeKeywords": ["intern"],
+  "remoteOnly": true,
+  "postedWithinDays": 7,
+  "maxResults": 50
+}
