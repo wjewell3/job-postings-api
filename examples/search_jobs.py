@@ -9,6 +9,7 @@ Standard library only. You pay per job returned (see the README), so keep maxRes
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 
 ACTOR = "mockingbird_siren~company-jobs-greenhouse-lever-ashby"
@@ -18,8 +19,11 @@ URL = f"https://api.apify.com/v2/acts/{ACTOR}/run-sync-get-dataset-items"
 def search(inp, token):
     req = urllib.request.Request(URL, data=json.dumps(inp).encode(), method="POST",
                                  headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=300) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:        # e.g. 400 when an input field is invalid: Apify says which
+        sys.exit(f"HTTP {e.code}: {e.read().decode(errors='replace')[:1000]}")
 
 
 if __name__ == "__main__":
