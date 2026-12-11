@@ -30,6 +30,7 @@ Each call starts a run and returns the jobs as a JSON array when it finishes (th
 | [`inputs/named-companies.json`](inputs/named-companies.json) | Every open job at the companies you name, fetched live |
 | [`inputs/new-jobs-today.json`](inputs/new-jobs-today.json) | US sales roles posted or first seen in the last day (run it daily for a new-jobs feed) |
 | [`inputs/salary-published-germany.json`](inputs/salary-published-germany.json) | Software jobs in Germany that publish a salary |
+| [`inputs/senior-remote-software-no-agencies.json`](inputs/senior-remote-software-no-agencies.json) | Senior and lead remote software and data jobs from the last week, staffing agencies left out |
 
 ## Input fields
 
@@ -43,6 +44,11 @@ Each call starts a run and returns the jobs as a JSON array when it finishes (th
 | `departments` | e.g. `Engineering`, `Data`. |
 | `ats` | Only these systems, e.g. `["greenhouse", "lever"]`. |
 | `hasSalary` | Only jobs that publish a salary range. |
+| `seniority` | `Intern`, `Entry`, `Mid`, `Senior`, `Lead`, `Manager`, `Director`, `Executive`, from title words. Titles without a level word are left out. |
+| `jobCategories` | Any of 33 categories (`Software`, `Healthcare`, `Sales`, `Data & Analytics`...; full list on the [listing](https://apify.com/mockingbird_siren/company-jobs-greenhouse-lever-ashby#labels-seniority-category-employment-type-work-arrangement-agencies)). |
+| `employmentTypes` | `FULL_TIME`, `PART_TIME`, `CONTRACTOR`, `TEMPORARY`, `INTERN`, `VOLUNTEER`, `PER_DIEM`. |
+| `workArrangement` | `Remote`, `Hybrid`, `On-site`. |
+| `excludeAgencies` | Drop jobs posted by staffing agencies, recruiting firms and job-repost platforms. |
 | `companies` | Careers URLs or company names; these are fetched live. |
 | `includeDescription` | Add the plain-text job description (slower). |
 | `maxResults` | Cap on jobs returned, newest first. You pay per job. |
@@ -64,9 +70,16 @@ Each call starts a run and returns the jobs as a JSON array when it finishes (th
   "salaryMin": 211400,
   "salaryMax": 290600,
   "salaryCurrency": "USD",
-  "salaryInterval": "YEAR"
+  "salaryInterval": "YEAR",
+  "seniority": "",
+  "jobCategories": ["Software"],
+  "employmentTypes": ["FULL_TIME"],
+  "workArrangement": "Hybrid",
+  "isAgency": false
 }
 ```
+
+The last five fields are labels set by fixed rules from the title, department, the system's own fields and the company name; empty when the job doesn't say. How each is set: [Labels](https://apify.com/mockingbird_siren/company-jobs-greenhouse-lever-ashby#labels-seniority-category-employment-type-work-arrangement-agencies).
 
 ## Use with AI agents
 

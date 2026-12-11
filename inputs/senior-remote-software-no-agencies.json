@@ -1,0 +1,8 @@
+{
+  "seniority": ["Senior", "Lead"],
+  "jobCategories": ["Software", "Data & Analytics"],
+  "workArrangement": ["Remote"],
+  "excludeAgencies": true,
+  "postedWithinDays": 7,
+  "maxResults": 200
+}
