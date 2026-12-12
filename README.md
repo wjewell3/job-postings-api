@@ -81,6 +81,11 @@ Each call starts a run and returns the jobs as a JSON array when it finishes (th
 
 The last five fields are labels set by fixed rules from the title, department, the system's own fields and the company name; empty when the job doesn't say. How each is set: [Labels](https://apify.com/mockingbird_siren/company-jobs-greenhouse-lever-ashby#labels-seniority-category-employment-type-work-arrangement-agencies).
 
+## Guides
+
+- [How to get job postings straight from company career sites with Python](https://jewellmine.com/guides/job-postings-api-python): reading Greenhouse and Lever feeds yourself, why Workday is harder, and searching all 13 systems at once.
+- [Find companies hiring for a role](https://jewellmine.com/guides/companies-hiring-for-a-role): one row per company, with open roles, new roles in the last 7 and 30 days, locations and seniority.
+
 ## Use with AI agents
 
 The API is an Apify Actor, so agents can call it through the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp) or any Apify client: `mockingbird_siren/company-jobs-greenhouse-lever-ashby`.
