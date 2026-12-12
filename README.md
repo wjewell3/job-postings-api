@@ -88,6 +88,8 @@ The last five fields are labels set by fixed rules from the title, department, t
 
 ## Use it from Claude, Cursor or another AI assistant
 
+Free, with no sign-in: [public-data-mcp](https://github.com/wjewell3/public-data-mcp) at `https://jewellmine.com/mcp` answers weekly who-is-hiring questions by job category. For the full data, use the address below.
+
 Add this address as an MCP server. It loads only the job postings, companies hiring and remote jobs searches, and the first time you use it, it asks you to sign in to Apify (runs are billed to your Apify account):
 
 ```
