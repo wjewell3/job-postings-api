@@ -86,9 +86,19 @@ The last five fields are labels set by fixed rules from the title, department, t
 - [How to get job postings straight from company career sites with Python](https://jewellmine.com/guides/job-postings-api-python): reading Greenhouse and Lever feeds yourself, why Workday is harder, and searching all 13 systems at once.
 - [Find companies hiring for a role](https://jewellmine.com/guides/companies-hiring-for-a-role): one row per company, with open roles, new roles in the last 7 and 30 days, locations and seniority.
 
-## Use with AI agents
+## Use it from Claude, Cursor or another AI assistant
 
-The API is an Apify Actor, so agents can call it through the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp) or any Apify client: `mockingbird_siren/company-jobs-greenhouse-lever-ashby`.
+Add this address as an MCP server. It loads only the job postings, companies hiring and remote jobs searches, and the first time you use it, it asks you to sign in to Apify (runs are billed to your Apify account):
+
+```
+https://mcp.apify.com?tools=mockingbird_siren/company-jobs-greenhouse-lever-ashby,mockingbird_siren/companies-hiring-signals,mockingbird_siren/remote-jobs-search
+```
+
+- **Claude:** open Customize > Connectors > Add custom connector, and paste the address.
+- **Claude Code:** `claude mcp add --transport http job-postings "https://mcp.apify.com?tools=mockingbird_siren/company-jobs-greenhouse-lever-ashby,mockingbird_siren/companies-hiring-signals,mockingbird_siren/remote-jobs-search"`
+- **Cursor, VS Code and other MCP clients:** add it to your MCP settings as `{"mcpServers": {"job-postings": {"url": "https://mcp.apify.com?tools=mockingbird_siren/company-jobs-greenhouse-lever-ashby,mockingbird_siren/companies-hiring-signals,mockingbird_siren/remote-jobs-search"}}}`
+
+Then ask in plain words, for example: "Find senior data engineer jobs posted in the last 7 days in Texas, leaving out staffing agencies."
 
 ## Issues
 
